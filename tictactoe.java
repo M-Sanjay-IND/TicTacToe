@@ -14,7 +14,9 @@ public class tictactoe {
         tossAndAssignSymbols();
         displayTossResult();
         int slot = getUserSlot();
-
+        int row = getRowFromSlot(slot);
+        int col = getColFromSlot(slot);
+        System.out.println("You placed '" + humanSymbol + "' in slot " + slot + " (row " + row + ", col " + col + ").");
     }
 
     static void initializeBoard() {
@@ -69,5 +71,13 @@ public class tictactoe {
             System.out.println("Slot already taken. Try again.");
             return getUserSlot();
         }
+    }
+
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
