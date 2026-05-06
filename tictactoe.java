@@ -8,39 +8,55 @@ public class tictactoe {
     static char computerSymbol;
     static boolean isHumanTurn = true;
     static boolean isComputerTurn = false;
+    static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         initializeBoard();
         printBoard();
         tossAndAssignSymbols();
         displayTossResult();
-        int slot = getUserSlot();
-        int row = getRowFromSlot(slot);
-        int col = getColFromSlot(slot);
-        System.out.println("You placed '" + humanSymbol + "' in slot " + slot + " (row " + row + ", col " + col + ").");
-        placeMove(0, 0, 'X');
-        System.out.println("Computer placed '" + computerSymbol + "' in slot 1 (row 0, col 0).");
-        computerMove();
-        while (isHumanTurn || isComputerTurn) {
+        isComputerTurn = !isHumanTurn;
+
+        while (!isDraw()) {
             if (isHumanTurn) {
-                slot = getUserSlot();
-                row = getRowFromSlot(slot);
-                col = getColFromSlot(slot);
+                int slot = getUserSlot();
+                int row = getRowFromSlot(slot);
+                int col = getColFromSlot(slot);
                 System.out.println(
                         "You placed '" + humanSymbol + "' in slot " + slot + " (row " + row + ", col " + col + ").");
+                printBoard();
+                if (hasWon(humanSymbol)) {
+                    System.out.println("You won!");
+                    break;
+                }
                 isHumanTurn = false;
                 isComputerTurn = true;
-                printBoard();
-                hasWon(humanSymbol);
-            }
-            if (isComputerTurn) {
+            } else if (isComputerTurn) {
                 computerMove();
+                printBoard();
+                System.out.println("Computer placed '" + computerSymbol + "'.");
+                if (hasWon(computerSymbol)) {
+                    System.out.println("Computer won!");
+                    break;
+                }
                 isComputerTurn = false;
                 isHumanTurn = true;
-                printBoard();
-                hasWon(computerSymbol);
             }
         }
+        if (isDraw()) {
+            System.out.println("It's a draw!");
+        }
+    }
+
+    static boolean isDraw() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     static boolean hasWon(char symbol) {
@@ -100,19 +116,24 @@ public class tictactoe {
     }
 
     static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Enter your slot (1-9): ");
+        while (!scanner.hasNextInt()) {
+            scanner.next();
+            System.out.print("Enter a valid slot (1-9): ");
+        }
         int slot = scanner.nextInt();
-        scanner.close();
+        if (slot < 1 || slot > 9) {
+            System.out.println("Invalid slot. Try again.");
+            return getUserSlot();
+        }
         int row = (slot - 1) / 3;
         int col = (slot - 1) % 3;
         if (board[row][col] == '-') {
             board[row][col] = humanSymbol;
             return slot;
-        } else {
-            System.out.println("Slot already taken. Try again.");
-            return getUserSlot();
         }
+        System.out.println("Slot already taken. Try again.");
+        return getUserSlot();
     }
 
     static int getRowFromSlot(int slot) {
