@@ -4,9 +4,10 @@ import java.util.Scanner;
 public class tictactoe {
 
     static char[][] board = new char[3][3];
-    static boolean isHumanTurn;
     static char humanSymbol;
     static char computerSymbol;
+    static boolean isHumanTurn = true;
+    static boolean isComputerTurn = false;
 
     public static void main(String[] args) {
         initializeBoard();
@@ -20,6 +21,24 @@ public class tictactoe {
         placeMove(0, 0, 'X');
         System.out.println("Computer placed '" + computerSymbol + "' in slot 1 (row 0, col 0).");
         computerMove();
+        while (isHumanTurn || isComputerTurn) {
+            if (isHumanTurn) {
+                slot = getUserSlot();
+                row = getRowFromSlot(slot);
+                col = getColFromSlot(slot);
+                System.out.println(
+                        "You placed '" + humanSymbol + "' in slot " + slot + " (row " + row + ", col " + col + ").");
+                isHumanTurn = false;
+                isComputerTurn = true;
+                printBoard();
+            }
+            if (isComputerTurn) {
+                computerMove();
+                isComputerTurn = false;
+                isHumanTurn = true;
+                printBoard();
+            }
+        }
     }
 
     static void initializeBoard() {
@@ -101,4 +120,5 @@ public class tictactoe {
         } while (!isValidMove(randomRow, randomCol));
         placeMove(randomRow, randomCol, computerSymbol);
     }
+
 }
