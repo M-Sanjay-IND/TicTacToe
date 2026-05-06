@@ -80,4 +80,8 @@ public class tictactoe {
     static int getColFromSlot(int slot) {
         return (slot - 1) % 3;
     }
+
+    static boolean isValidMove(int row, int col) {
+        return board[row][col] == '-';
+    }
 }
