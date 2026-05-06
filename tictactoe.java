@@ -17,6 +17,8 @@ public class tictactoe {
         int row = getRowFromSlot(slot);
         int col = getColFromSlot(slot);
         System.out.println("You placed '" + humanSymbol + "' in slot " + slot + " (row " + row + ", col " + col + ").");
+        placeMove(0, 0, 'X');
+        System.out.println("Computer placed '" + computerSymbol + "' in slot 1 (row 0, col 0).");
     }
 
     static void initializeBoard() {
@@ -83,5 +85,9 @@ public class tictactoe {
 
     static boolean isValidMove(int row, int col) {
         return board[row][col] == '-';
+    }
+
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
